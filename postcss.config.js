@@ -1,0 +1,8 @@
+import { postcss } from "tailwindcss";
+
+export default {
+  plugins: {
+    'tailwindcss/postcss': {},
+    autoprefixer: {},
+  },
+}
