@@ -5,6 +5,29 @@
 @layer base {
   body {
     font-family: 'DM Sans', sans-serif;
+    background-color: #F8FAFC;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent;
+  }
+
+  .status-badge-open {
+    @apply bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-badge-progress {
+    @apply bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-badge-solved {
+    @apply bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs font-medium;
   }
 }
 
@@ -14,5 +37,12 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 }

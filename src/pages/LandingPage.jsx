@@ -1,70 +1,78 @@
 import { Link } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-pink-50">
-      <Navbar />
+      {/* Simple Nav */}
+      <nav className="flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <Link to="/" className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent">
+          HelpHub AI
+        </Link>
+        <div className="flex gap-3">
+          <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-gray-900">Login</Link>
+          <Link to="/signup" className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">
+            Sign Up
+          </Link>
+        </div>
+      </nav>
 
-      <div className="max-w-7xl mx-auto px-4 py-20">
-        <div className="text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Get Help. Give Help.
-            <span className="text-indigo-600"> Grow Together.</span>
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        {/* Hero Section */}
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gray-900 mb-4">
+            Find help faster.<br />Become help that matters.
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Join a community where students, mentors, and builders support each other.
-            AI-powered matching for faster solutions.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            HelpHub AI is a community-powered support network for students, mentors, creators, and builders.
+            Ask for help, offer help, track impact, and let AI surface smarter matches across the platform.
           </p>
-          <div className="flex gap-4 justify-center">
-            <Link to="/signup" className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium">
-              Get Started
-            </Link>
-            <Link to="/explore" className="px-6 py-3 border-2 border-indigo-600 text-indigo-600 rounded-lg hover:bg-indigo-50 transition-colors font-medium">
-              Explore Requests
-            </Link>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div className="text-center">
+            <div className="text-4xl font-bold text-indigo-600">384+</div>
+            <div className="text-gray-600 mt-1">MEMBERS</div>
+          </div>
+          <div className="text-center">
+            <div className="text-4xl font-bold text-indigo-600">72+</div>
+            <div className="text-gray-600 mt-1">REQUESTS</div>
+          </div>
+          <div className="text-center">
+            <div className="text-4xl font-bold text-indigo-600">69+</div>
+            <div className="text-gray-600 mt-1">SOLVED</div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
-          <div className="text-center">
-            <div className="text-4xl font-bold text-indigo-600">1,200+</div>
-            <div className="text-gray-600 mt-2">Active Helpers</div>
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div className="text-3xl mb-3">🤖</div>
+            <h3 className="font-semibold text-gray-900 mb-2">AI request intelligence</h3>
+            <p className="text-sm text-gray-600">Auto-categorization, urgency detection, tags, rewrite suggestions, and trend snapshots.</p>
           </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-indigo-600">3,400+</div>
-            <div className="text-gray-600 mt-2">Requests Resolved</div>
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div className="text-3xl mb-3">📊</div>
+            <h3 className="font-semibold text-gray-900 mb-2">Community trust graph</h3>
+            <p className="text-sm text-gray-600">Badges, helper rankings, trust score boosts, and visible contribution history.</p>
           </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-indigo-600">98%</div>
-            <div className="text-gray-600 mt-2">Satisfaction Rate</div>
+          <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div className="text-3xl mb-3">🎯</div>
+            <h3 className="font-semibold text-gray-900 mb-2">100%</h3>
+            <p className="text-sm text-gray-600">Top trust score currently active across the sample mentor network.</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
-          <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-            <div className="text-4xl mb-4">🤝</div>
-            <h3 className="text-xl font-semibold mb-2">Ask for Help</h3>
-            <p className="text-gray-600">Create structured requests with AI-powered categorization</p>
-          </div>
-          <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-            <div className="text-4xl mb-4">💡</div>
-            <h3 className="text-xl font-semibold mb-2">Offer Help</h3>
-            <p className="text-gray-600">Share your skills and build trust score</p>
-          </div>
-          <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-            <div className="text-4xl mb-4">📈</div>
-            <h3 className="text-xl font-semibold mb-2">Track Progress</h3>
-            <p className="text-gray-600">Monitor your impact with trust scores and badges</p>
-          </div>
+        {/* CTA Buttons */}
+        <div className="text-center">
+          <Link to="/signup" className="inline-block px-8 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 mr-4">
+            Try onboarding AI
+          </Link>
+          <Link to="/explore" className="inline-block px-8 py-3 border-2 border-indigo-600 text-indigo-600 rounded-lg font-medium hover:bg-indigo-50">
+            View full feed
+          </Link>
         </div>
       </div>
-
-      <footer className="bg-white border-t border-gray-100 py-8">
-        <div className="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
-          © 2024 Helplytics AI. Empowering communities through AI.
-        </div>
-      </footer>
     </div>
   )
 }

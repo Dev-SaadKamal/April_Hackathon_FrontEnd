@@ -36,51 +36,53 @@ export default function NotificationsPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6">
+      <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
-            <p className="text-gray-600 mt-1">Stay updated on requests, helpers, and trust signals</p>
+            <h1 className="text-2xl font-bold text-gray-900">Stay updated on requests, helpers, and trust signals.</h1>
           </div>
           {unreadCount > 0 && (
-            <button onClick={handleMarkAllRead} className="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+            <button onClick={handleMarkAllRead} className="text-sm text-indigo-600 hover:text-indigo-700">
               Mark all as read
             </button>
           )}
         </div>
 
-        <div className="space-y-2">
-          {notifications.length === 0 ? (
-            <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-              <div className="text-6xl mb-4">✅</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">You're all caught up!</h3>
-              <p className="text-gray-600">No new notifications at the moment</p>
-            </div>
-          ) : (
-            notifications.map(notification => (
-              <div
-                key={notification._id}
-                className={`bg-white rounded-xl shadow-sm p-4 transition-all ${!notification.read ? 'border-l-4 border-indigo-600 bg-indigo-50/30' : ''}`}
-              >
-                <div className="flex items-start gap-3">
-                  <div className="text-2xl">{getIcon(notification.type)}</div>
-                  <div className="flex-1">
-                    <p className={`text-gray-900 ${!notification.read ? 'font-semibold' : ''}`}>
-                      {notification.message}
-                    </p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs text-gray-500">{timeAgo(notification.createdAt)}</span>
-                      {!notification.read && (
-                        <span className="text-xs bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full">
-                          Unread
-                        </span>
-                      )}
+        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-gray-100 bg-gray-50">
+            <h2 className="font-semibold text-gray-900">LIVE UPDATES</h2>
+            <p className="text-sm text-gray-500">Notification feed</p>
+          </div>
+
+          <div className="divide-y divide-gray-100">
+            {notifications.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="text-4xl mb-2">✅</div>
+                <p className="text-gray-500">No notifications yet</p>
+              </div>
+            ) : (
+              notifications.map(notification => (
+                <div key={notification._id} className={`p-4 ${!notification.read ? 'bg-indigo-50 border-l-4 border-indigo-500' : ''}`}>
+                  <div className="flex items-start gap-3">
+                    <div className="text-xl">{getIcon(notification.type)}</div>
+                    <div className="flex-1">
+                      <p className={`text-sm ${!notification.read ? 'font-semibold text-gray-900' : 'text-gray-600'}`}>
+                        {notification.message}
+                      </p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-xs text-gray-400">{timeAgo(notification.createdAt)}</span>
+                        {!notification.read && (
+                          <span className="text-xs text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
+                            Unread
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
       </div>
     </AppLayout>
