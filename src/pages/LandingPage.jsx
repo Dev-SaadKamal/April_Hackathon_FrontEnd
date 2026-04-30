@@ -6,7 +6,7 @@ export default function LandingPage() {
       {/* Simple Nav */}
       <nav className="flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-gray-100">
         <Link to="/" className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent">
-          HelpHub AI
+           Helplytics AI
         </Link>
         <div className="flex gap-3">
           <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-gray-900">Login</Link>
