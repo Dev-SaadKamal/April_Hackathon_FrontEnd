@@ -23,7 +23,7 @@ export default function LandingPage() {
             Find help faster.<br />Become help that matters.
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            HelpHub AI is a community-powered support network for students, mentors, creators, and builders.
+            Helplytics AI is a community-powered support network for students, mentors, creators, and builders.
             Ask for help, offer help, track impact, and let AI surface smarter matches across the platform.
           </p>
         </div>
